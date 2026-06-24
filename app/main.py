@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import RedirectResponse
 
 from .schemas import Task, TaskCreate, TaskStatus
 from .service import complete_task, create_task, get_task, list_tasks
@@ -11,6 +12,11 @@ app = FastAPI(
     description="A small task manager API used for Codex App lab exercises.",
     version="0.1.0",
 )
+
+
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
